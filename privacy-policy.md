@@ -6,7 +6,7 @@
 
 # 개인정보처리방침
 
-MommyLooks · 최종 수정 2026년 11월 24일
+MommyLooks · 최종 수정 2026년 12월 9일
 
 ## 한눈에 보기
 
@@ -14,7 +14,7 @@ MommyLooks(마미룩스)는 영상·소리·기록을 개발자나 다른 회사
 
 ## 영상과 소리
 
-카메라 역할 기기의 영상과 소리는 QR로 등록한 모니터 기기로만 실시간으로 전달됩니다. 같은 Wi-Fi나 개인 핫스팟으로 연결하면 그 안에서만 오가고 인터넷을 거치지 않습니다. 영상과 소리는 두 기기만 풀 수 있게 암호화(AES-256-GCM)해서 보내고, 암호 열쇠는 연결할 때마다 새로 만듭니다. 등록에 쓰는 열쇠는 QR 코드로 두 기기 사이에서만 주고받으며, 카메라는 연결할 때마다 등록된 그 모니터 기기가 맞는지 확인합니다.
+카메라 역할 기기의 영상과 소리는 QR로 등록한 모니터 기기로만 실시간으로 전달됩니다. 같은 Wi-Fi나 개인 핫스팟으로 연결하면 그 안에서만 오가고 인터넷을 거치지 않습니다. 영상과 소리는 두 기기만 풀 수 있게 암호화(AES-256-GCM)해서 보내고, 암호 열쇠는 연결할 때마다 새로 만듭니다. 등록에 쓰는 열쇠는 QR 코드로 두 기기 사이에서만 주고받으며, 카메라는 연결할 때마다 등록된 그 모니터 기기가 맞는지 확인합니다. 모니터에서 '말하기'를 누르고 있는 동안에는 그 모니터의 목소리가 같은 방식(암호화된 연결)으로 카메라 역할 기기에 전달되어 스피커로 나오며, 저장하지 않습니다.
 
 ## 집 밖에서 보기(외부 보기)
 
@@ -31,13 +31,14 @@ MommyLooks(마미룩스)는 영상·소리·기록을 개발자나 다른 회사
 - 접속 기록과 설정: 어느 모니터가 언제 연결했는지(최근 100건, 집 밖에서 연결했는지 포함)와 앱 설정을 기기에 저장합니다.
 - 외부 보기 정보: 카메라는 모니터마다 외부 보기가 끝나는 시각을, 모니터는 카메라 폰의 VPN 주소와 외부 보기 남은 시간을 기기에 저장합니다.
 - 움직임·큰 소리 감지: 기기 안에서 화면의 밝기 변화와 소리의 크기만 계산합니다.
+- 움직임 기록: 카메라는 켜져 있는 동안 5분마다 움직임이 있었던 시간의 비율(숫자)을 기기에 24시간 동안 보관하고, 연결된 모니터에 암호화된 연결로 보내 그래프로 보여 줍니다. 영상과 소리는 들어 있지 않습니다.
 
 녹화 파일은 iCloud·PC 백업에 넣지 않습니다. iPhone에서 녹화가 아닌 설정과 기록은 기기 백업에 들어갈 수 있지만, 등록 열쇠는 다른 기기로 옮겨지지 않습니다. 안드로이드는 앱 데이터 전체를 백업과 새 기기로 옮기기에서 뺍니다.
 
 ## 권한을 쓰는 이유
 
-- 카메라: 영상을 찍고, 모니터 등록 QR을 읽습니다.
-- 마이크: 아기 소리를 보냅니다. 카메라 설정에서 끌 수 있습니다.
+- 카메라: 영상을 찍고, 모니터 등록 QR을 읽습니다. LiDAR가 있는 iPhone에서 'LiDAR 깊이 화면'을 켜면 거리도 재서 흑백 영상으로 보냅니다.
+- 마이크: 카메라 폰에서는 아기 소리를 보냅니다(카메라 설정에서 끌 수 있습니다). 모니터 폰에서는 '말하기'를 누르고 있는 동안에만 목소리를 카메라 폰으로 보냅니다.
 - 로컬 네트워크: 같은 네트워크에 있는 기기를 찾아 연결합니다.
 - 알림: 모니터 앱이 뒤에 있을 때 움직임·큰 소리·과열·연결 상태와 외부 보기 연장 소식을 알립니다.
 - Face ID·지문: 집 밖에서 외부 보기를 연장할 때 본인인지 확인합니다. 확인은 폰이 하고, 앱은 얼굴·지문 정보를 받지 않습니다.
@@ -70,7 +71,7 @@ MommyLooks(마미룩스)는 영상·소리·기록을 개발자나 다른 회사
 
 # Privacy Policy
 
-MommyLooks · Last updated November 24, 2026
+MommyLooks · Last updated December 9, 2026
 
 ## At a glance
 
@@ -78,7 +79,7 @@ MommyLooks does not send video, audio or records anywhere the developer or any o
 
 ## Video and sound
 
-Video and sound from the device in the camera role go, in real time, only to monitor devices that were registered with a QR code. When the devices connect over the same Wi-Fi network or personal hotspot, the video and sound stay on that network and do not pass through the internet. They are encrypted so that only the two devices can decrypt them (AES-256-GCM), and new encryption keys are made for every connection. The key used for registration is exchanged only between the two devices, through the QR code, and on every connection the camera checks that it is talking to the registered monitor device.
+Video and sound from the device in the camera role go, in real time, only to monitor devices that were registered with a QR code. When the devices connect over the same Wi-Fi network or personal hotspot, the video and sound stay on that network and do not pass through the internet. They are encrypted so that only the two devices can decrypt them (AES-256-GCM), and new encryption keys are made for every connection. The key used for registration is exchanged only between the two devices, through the QR code, and on every connection the camera checks that it is talking to the registered monitor device. While "Talk" is held on a monitor, that monitor's voice is sent the same way (over the encrypted connection) to the camera device and played on its speaker; it is not saved.
 
 ## Watching from outside the home (remote viewing)
 
@@ -95,13 +96,14 @@ Video and sound from the device in the camera role go, in real time, only to mon
 - Connection history and settings: which monitor connected and when (the latest 100 entries, including whether it connected from outside the home) and the app settings are saved on the device.
 - Remote viewing data: the camera saves the time remote viewing ends for each monitor, and the monitor saves the camera phone's VPN address and the remaining remote viewing time.
 - Motion and loud-sound detection: only changes in image brightness and the loudness of sound are calculated, on the device.
+- Motion history: while the camera is on, it records every 5 minutes the share of time with movement (a number), keeps it on the device for 24 hours, and sends it over the encrypted connection to connected monitors, which show it as a graph. It contains no video or sound.
 
 Recording files are excluded from iCloud and computer backups. On iPhone, settings and history other than recordings may be included in device backups, but registration keys are never moved to another device. On Android, all app data is excluded from backups and from transfers to a new device.
 
 ## Why the app uses permissions
 
-- Camera: to capture video and to read the monitor registration QR code.
-- Microphone: to send the baby's sound. This can be turned off in the camera settings.
+- Camera: to capture video and to read the monitor registration QR code. On an iPhone with LiDAR, turning on "LiDAR depth view" also measures distances and sends them as a black-and-white image.
+- Microphone: on the camera phone, to send the baby's sound (this can be turned off in the camera settings); on the monitor phone, only while "Talk" is held, to send your voice to the camera phone.
 - Local network: to find and connect to devices on the same network.
 - Notifications: to tell you about motion, loud sounds, overheating, the connection status and remote viewing extensions while the monitor app is in the background.
 - Face ID and fingerprint: to confirm that it is you when you extend remote viewing from outside the home. The phone performs the check; the app never receives face or fingerprint data.
